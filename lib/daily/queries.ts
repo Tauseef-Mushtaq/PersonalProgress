@@ -32,6 +32,29 @@ export async function getDailyTasksForDate(
 }
 
 /**
+ * daily_tasks across a date range (inclusive), ordered oldest to newest
+ * then by sort_order. Never creates anything. Exists so a multi-day view
+ * (e.g. a trend chart) can fetch once instead of once per day.
+ */
+export async function getDailyTasksForRange(
+  supabase: SupabaseClient,
+  userId: string,
+  startDate: string,
+  endDate: string
+): Promise<DailyTask[]> {
+  const { data, error } = await supabase
+    .from("daily_tasks")
+    .select(DAILY_TASK_COLUMNS)
+    .eq("user_id", userId)
+    .gte("date", startDate)
+    .lte("date", endDate)
+    .order("date", { ascending: true })
+    .order("sort_order", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as DailyTask[];
+}
+
+/**
  * Ensures today's daily_tasks exist (snapshotted from today's schedule
  * the first time it's opened), then returns them.
  *
