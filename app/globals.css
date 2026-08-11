@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #0a0b08;
+}
+
+body {
+  background-color: theme("colors.ink");
+  color: theme("colors.bone");
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* Lenis smooth scroll requires html/body to allow it to manage scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: theme("colors.acid");
+  color: theme("colors.ink");
+}
+
+/* Visible keyboard focus everywhere — cinematic doesn't mean inaccessible */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid theme("colors.acid");
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Utility: noise/grain overlay used for cinematic texture */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Used by the /app day selector so the tab row scrolls horizontally on
+   narrow screens without showing a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
